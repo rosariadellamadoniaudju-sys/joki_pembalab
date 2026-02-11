@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar">
+    <div class="container">
+        <a href="index.html" class="logo">BOZ <span>DHEJU</span></a>
+
+        <ul class="nav-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="profil.html"><i class="fas fa-user"></i> Profil</a></li>
+            <li><a href="galeri.html" class="active"><i class="fas fa-photo-video"></i> Galeri</a></li>
+            <li><a href="kontak.html"><i class="fas fa-envelope"></i> Kontak</a></li>
+        </ul>
+
+        <button class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Page Header -->
+<header class="page-header">
+    <div class="container">
+        <h1>Galeri Aksi</h1>
+        <p>Kumpulan momen terbaik dan aksi pembalap kami di berbagai event balap</p>
+    </div>
+</header>
+
+<!-- Gallery Filter -->
+<section class="gallery-filter">
+    <div class="container">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="podium">Podium</button>
+            <button class="filter-btn" data-filter="motor">Motor</button>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery">
+    <div class="container">
+        <div class="gallery-grid">
+
+            <!-- PODIUM -->
+            <div class="gallery-item" data-category="podium">
+                <img src="wincepin.jpeg" alt="Juara Cepin">
+                <div class="gallery-overlay">
+                    <h3>Juara Cepin</h3>
+                    <p>Menerima piala juara</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="podium">
+                <img src="windheju.jpeg" alt="Juara Dheju">
+                <div class="gallery-overlay">
+                    <h3>Juara Dheju</h3>
+                    <p>Menerima piala juara</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="podium">
+                <img src="winledy.jpeg" alt="Juara Ledy">
+                <div class="gallery-overlay">
+                    <h3>Juara Ledy</h3>
+                    <p>Menerima piala juara</p>
+                </div>
+            </div>
+
+            <!-- MOTOR -->
+            <div class="gallery-item" data-category="motor">
+                <img src="motorcepin.jpeg" alt="Motor Cepin">
+                <div class="gallery-overlay">
+                    <h3>Motor Cepin</h3>
+                    <p>Motor balap andalan</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="motor">
+                <img src="motordheju.jpeg" alt="Motor Dheju">
+                <div class="gallery-overlay">
+                    <h3>Motor Dheju</h3>
+                    <p>Motor balap andalan</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="motor">
+                <img src="motorledy.jpeg" alt="Motor Ledy">
+                <div class="gallery-overlay">
+                    <h3>Motor Ledy</h3>
+                    <p>Motor balap andalan</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-col">
+                <h3>BOZ DHEJU</h3>
+                <p>Jasa joki pembalap profesional untuk berbagai event balap dan pelatihan mengemudi tinggi.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="profil.html">Profil</a></li>
+                    <li><a href="galeri.html">Galeri</a></li>
+                    <li><a href="kontak.html">Kontak</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Kontak</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-phone"></i> +62 813-4798-7895</li>
+                    <li><i class="fas fa-envelope"></i> info@bozdheju.com</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<script>
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+});
+
+// Filter galeri
+const filterButtons = document.querySelectorAll('.filter-btn');
+const galleryItems = document.querySelectorAll('.gallery-item');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filter = button.getAttribute('data-filter');
+
+        galleryItems.forEach(item => {
+            if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                item.style.display = 'block';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>
